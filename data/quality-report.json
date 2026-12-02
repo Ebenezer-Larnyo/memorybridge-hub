@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "directory_updated": "2026-12-01",
+  "directory_updated": "2026-12-02",
   "stats": {
-    "total": 281,
+    "total": 282,
     "human_reviewed_current": 0,
     "review_due": 0,
     "needs_revision": 0,
     "excluded": 0,
-    "awaiting_review": 281,
-    "link_checked": 248,
+    "awaiting_review": 282,
+    "link_checked": 249,
     "descriptions_missing": 55,
     "language_untagged": 142,
-    "automated_screened": 13,
+    "automated_screened": 14,
     "manual_screen_pending": 268
   },
   "review_queue_total": 268,
@@ -19,7 +19,7 @@
   "auto_screen_failures": {
     "clinically_or_legally_sensitive_topic": 128,
     "description_incomplete": 72,
-    "link_not_recently_checked": 247,
+    "link_not_recently_checked": 251,
     "publisher_not_allowlisted": 37,
     "sensitive_title_or_url": 59,
     "language_not_tagged": 146,
