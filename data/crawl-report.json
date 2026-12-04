@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "sources": [
     {
       "url": "https://www.who.int/news-room/fact-sheets/detail/dementia",
-      "result": "ReadTimeout"
+      "result": "Checked"
     },
     {
       "url": "https://www.who.int/publications/i/item/9789241515863",
-      "result": "ReadTimeout"
+      "result": "Checked"
     },
     {
       "url": "https://www.who.int/news-room/questions-and-answers/item/dementia-information-for-caregivers",
-      "result": "ReadTimeout"
+      "result": "Checked"
     },
     {
       "url": "https://www.alz.org/help-support/resources",
