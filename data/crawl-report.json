@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "sources": [
     {
       "url": "https://www.who.int/news-room/fact-sheets/detail/dementia",
@@ -107,7 +107,7 @@
     },
     {
       "url": "https://alzheimersgh.org/",
-      "result": "Checked"
+      "result": "ConnectionError"
     },
     {
       "url": "https://dementia-india.org/",
