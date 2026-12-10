@@ -1,5 +1,6 @@
 """Naviboa Near Me smoke coverage: lists, filters, location privacy, and map."""
-import os
+import os,json
+from urllib.parse import urlsplit,parse_qs,unquote
 from playwright.sync_api import sync_playwright,expect
 base=os.environ.get("TEST_URL","http://127.0.0.1:8000/")
 with sync_playwright() as p:
@@ -8,7 +9,33 @@ with sync_playwright() as p:
     errors=[];outbound=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.on("request",lambda r:outbound.append(r.url) if "tile.openstreetmap.org" in r.url or "unpkg.com/leaflet" in r.url else None)
+    # Public providers are mocked: tests must not consume Photon/Overpass quota.
+    lookups=[]
+    def service(route):
+        url=route.request.url
+        lookups.append(url)
+        if "photon.komoot.io" in url:
+            q=parse_qs(urlsplit(url).query).get("q",[""])[0].lower()
+            def place(name,country,lon,lat):
+                return {"geometry":{"coordinates":[lon,lat]},"properties":{"name":name,"country":country}}
+            if "accra" in q:
+                features=[place("Accra","Ghana",-0.20,5.56)]
+            elif "london" in q:
+                features=[place("London","United Kingdom",-0.13,51.51),place("London","Canada",-81.25,42.99)]
+            else:features=[]
+            route.fulfill(status=200,content_type="application/json",body=json.dumps({"features":features}))
+        else:
+            # A public library and community center in Accra; generic OSM listings.
+            data={"elements":[
+              {"type":"node","id":3001,"lat":5.559,"lon":-0.201,"tags":{"name":"Accra Community Library","amenity":"library"}},
+              {"type":"node","id":3002,"lat":5.559,"lon":-0.203,"tags":{"name":"Accra Community Center","amenity":"community_centre"}},
+              {"type":"node","id":3003,"lat":34.424,"lon":-119.704,"tags":{"name":"Santa Barbara General Library","amenity":"library"}}
+            ]}
+            route.fulfill(status=200,content_type="application/json",body=json.dumps(data))
+    page.route("**/api/interpreter?**",service)
+    page.route("https://photon.komoot.io/**",service)
     page.goto(base)
+    assert not lookups, "No worldwide provider call on initial load"
     page.locator('nav a[data-view=nearby]').click()
     expect(page.locator("#nearby")).to_be_visible()
     expect(page.locator("#nearby-results article")).to_have_count(8,timeout=15000)
@@ -37,11 +64,28 @@ with sync_playwright() as p:
     page.locator("#nearby-radius").select_option("5")
     page.locator("#nearby-use-location").click()
     expect(page.locator("#nearby-status")).to_contain_text("your current area")
+    assert any("34.42" in unquote(u) and "-119.7" in unquote(u) for u in lookups if "interpreter" in u), "Provider must receive coarse coordinates"
     expect(page.locator("#nearby-results")).to_contain_text("Approximately")
     page.locator("#nearby-clear").click()
     page.locator("#nearby-area").fill("99999")
     page.locator("#nearby-filters button[type=submit]").click()
-    expect(page.locator("#nearby-status")).to_contain_text("only have a Santa Barbara County pilot")
+    expect(page.locator("#nearby-status")).to_contain_text("No matching location")
+    page.locator("#nearby-clear").click()
+    page.locator("#nearby-clear").click()
+    page.locator("#nearby-area").fill("Accra, Ghana")
+    page.locator("#nearby-filters button[type=submit]").click()
+    expect(page.locator("#nearby-status")).to_contain_text("Accra",timeout=15000)
+    expect(page.locator("#nearby-results")).to_contain_text("Accra Community Library")
+    expect(page.locator("#nearby-results")).to_contain_text("Unverified map listing")
+    assert page.locator("#nearby-results .nearby-tag.specific").count()==0, "OSM result must not be labelled verified"
+    expect(page.locator("#nearby-external-link")).to_be_visible()
+    page.locator("#nearby-area").fill("London")
+    page.locator("#nearby-filters button[type=submit]").click()
+    expect(page.locator("#nearby-match-wrap")).to_be_visible()
+    expect(page.locator("#nearby-match option")).to_have_count(2)
+    page.locator("#nearby-match").select_option("0")
+    page.locator("#nearby-confirm").click()
+    expect(page.locator("#nearby-status")).to_contain_text("London")
     page.locator("#nearby-clear").click()
     # Fake map rendering to test control flow without reaching external CDNs.
     page.evaluate("""() => {
@@ -64,7 +108,7 @@ with sync_playwright() as p:
     assert page.evaluate("window.__mapPins")>0,"No markers rendered"
     page.locator("#nearby-toggle-map").click()
     expect(page.locator("#nearby-map-wrap")).not_to_be_visible()
-    page.locator("#nearby-map-pin").count() if False else None
+    assert page.locator("#nearby-match-wrap").is_hidden()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),"Mobile horizontal overflow"
     page.set_viewport_size({"width":1280,"height":900})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),"Desktop horizontal overflow"

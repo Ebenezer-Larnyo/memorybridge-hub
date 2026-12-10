@@ -67,7 +67,7 @@ class LocalPlacesTests(unittest.TestCase):
         self.assertNotIn("watchPosition(",s)
     def test_never_ship_admin_assets_in_public_pages(self):
         y=(ROOT/".github/workflows/pages.yml").read_text(encoding="utf-8")
-        self.assertIn("cp index.html es.html style.css app.js nearby.css nearby.js",y)
+        self.assertIn("cp index.html es.html style.css app.js nearby.css nearby-global.js nearby.js",y)
         self.assertIn("public/data/review-queue.json",y)
         self.assertIn("public/data/reviews.json",y)
 if __name__=="__main__":unittest.main()
