@@ -87,8 +87,8 @@ const activity={music:'Choose a familiar song or enjoy a quiet moment.',photos:'
 $('simple').onclick=()=>{const active=document.body.classList.toggle('simple');$('simple').textContent=active?'Exit simple view':'Enter simple view';$('simple').setAttribute('aria-pressed',String(active));$('daily').scrollIntoView()};
 
 // Hash-addressable views preserve old deep links; without JavaScript sections stay visible.
-const viewMap={top:'resources',guide:'resources',find:'resources',results:'resources',mira:'companion',care:'care',daily:'care',equity:'community',community:'community',glossary:'community',research:'community',about:'community'};
-const viewSections={resources:['hero','trustbar','guide','find'],companion:['mira'],care:['care','daily'],community:['equity','community','glossary','research','about']};
+const viewMap={top:'resources',guide:'resources',find:'resources',results:'resources',nearby:'nearby',mira:'companion',care:'care',daily:'care',equity:'community',community:'community',glossary:'community',research:'community',about:'community'};
+const viewSections={resources:['hero','trustbar','guide','find'],nearby:['nearby'],companion:['mira'],care:['care','daily'],community:['equity','community','glossary','research','about']};
 function showView(target){const view=viewMap[target]||'resources';for(const [name,sections] of Object.entries(viewSections)){for(const k of sections){const n=k==='hero'||k==='trustbar'?document.querySelector('.'+k):$(k);if(n)n.hidden=name!==view}}document.querySelectorAll('nav[data-view],nav a[data-view]').forEach(n=>{if(n.dataset.view===view)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});if(view!=='care'&&document.body.classList.contains('simple')){$('simple').click()}}
 function navigate(target){showView(target);if(location.hash!=='#'+target)location.hash=target;else $(target)?.scrollIntoView()}
 window.addEventListener('hashchange',()=>{const target=location.hash.slice(1)||'top';showView(target);$(target)?.scrollIntoView()});showView(location.hash.slice(1)||'top');
