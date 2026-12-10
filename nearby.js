@@ -50,7 +50,7 @@ function parseArea(s){
 function directions(item){
  const u=new URL('https://www.google.com/maps/dir/');
  u.searchParams.set('api','1');
- u.searchParams.set('destination',item.source_kind==='community_map'&&(!item.address||item.address.startsWith('Street address not listed'))?item.lat+','+item.lon:item.address);
+ u.searchParams.set('destination',item.source_kind==='community_map'?item.lat+','+item.lon:item.address);
  return u.toString();
 }
 function filtered(){
