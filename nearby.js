@@ -55,7 +55,7 @@
  }
  $('nearby-filters').addEventListener('submit',e=>{e.preventDefault();show()});
  $('nearby-area').addEventListener('input',()=>{locationLabel='';configure()});
- for(const id of ['nearby-search','nearby-kind','nearby-dementia-only','nearby-radius']){
+ for(const id of ['nearby-search','nearby-kind','nearby-dementia-only']){
   $(id).addEventListener('change',configure);
   if(id==='nearby-search')$(id).addEventListener('input',configure);
  }
