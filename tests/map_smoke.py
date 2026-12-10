@@ -25,6 +25,12 @@ with sync_playwright() as p:
             else:features=[]
             route.fulfill(status=200,content_type="application/json",body=json.dumps({"features":features}))
         else:
+            # A 200-level Overpass error must not be interpreted as "no services".
+            query=parse_qs(urlsplit(url).query).get("data",[""])[0]
+            if "41.88,-87.63" in query:
+                route.fulfill(status=200,content_type="application/json",
+                    body=json.dumps({"elements":[],"remark":"runtime error: Query timed out"}))
+                return
             # A public library and community center in Accra; generic OSM listings.
             data={"elements":[
               {"type":"node","id":3001,"lat":5.559,"lon":-0.201,"tags":{"name":"Accra Community Library","amenity":"library"}},
@@ -38,8 +44,8 @@ with sync_playwright() as p:
     assert not lookups, "No worldwide provider call on initial load"
     page.locator('nav a[data-view=nearby]').click()
     expect(page.locator("#nearby")).to_be_visible()
-    expect(page.locator("#nearby-results article")).to_have_count(8,timeout=15000)
-    expect(page.locator("#nearby-count")).to_contain_text("8 places")
+    expect(page.locator("#nearby-results article")).to_have_count(12,timeout=15000)
+    expect(page.locator("#nearby-count")).to_contain_text("12 places")
     assert not outbound, "Leaflet or map tiles must not load until explicit map activation"
     expect(page.locator("#nearby")).to_contain_text("dementia-focused")
     expect(page.locator("#nearby-results")).to_contain_text("General community activity")
@@ -48,7 +54,7 @@ with sync_playwright() as p:
     expect(page.locator("#nearby-results")).to_contain_text("Downtown Santa Barbara Memory Café")
     page.locator("#nearby-clear").click()
     page.locator("#nearby-dementia-only").check()
-    expect(page.locator("#nearby-results article")).to_have_count(3)
+    expect(page.locator("#nearby-results article")).to_have_count(6)
     page.locator("#nearby-dementia-only").uncheck()
     page.locator("#nearby-area").fill("Carpinteria")
     page.locator("#nearby-radius").select_option("5")
@@ -69,8 +75,24 @@ with sync_playwright() as p:
     page.locator("#nearby-clear").click()
     page.locator("#nearby-area").fill("99999")
     page.locator("#nearby-filters button[type=submit]").click()
-    expect(page.locator("#nearby-status")).to_contain_text("No matching location")
+    expect(page.locator("#nearby-status")).to_contain_text("geocoder could not locate")
     page.locator("#nearby-clear").click()
+    page.locator("#nearby-area").fill("60602")
+    page.locator("#nearby-radius").select_option("5")
+    page.locator("#nearby-filters button[type=submit]").click()
+    expect(page.locator("#nearby-status")).to_contain_text("provider could not complete",timeout=15000)
+    expect(page.locator("#nearby-results")).to_contain_text("Rush Memory Center")
+    expect(page.locator("#nearby-results")).to_contain_text("Northwestern Medicine")
+    expect(page.locator("#nearby-results")).to_contain_text("Renaissance Court")
+    expect(page.locator("#nearby-results article")).to_have_count(4)
+    expect(page.locator("#nearby-fallback")).to_be_visible()
+    assert "60602" in page.locator("#nearby-external-link").get_attribute("href")
+    # Changing the radius triggers a new search, without displaying a stale state.
+    before_calls=len(lookups)
+    page.locator("#nearby-radius").select_option("50")
+    expect(page.locator("#nearby-status")).to_contain_text("provider could not complete",timeout=15000)
+    assert len(lookups)>before_calls, "Radius change must start another query"
+    expect(page.locator("#nearby-count")).to_contain_text("4 places")
     page.locator("#nearby-clear").click()
     page.locator("#nearby-area").fill("Accra, Ghana")
     page.locator("#nearby-filters button[type=submit]").click()

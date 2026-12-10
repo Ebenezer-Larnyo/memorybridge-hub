@@ -27,7 +27,7 @@ function category(tags){
  if(amenity==='library')return /book club/i.test(name)?'book_club':'library';
  if(amenity==='community_centre'||amenity==='social_centre'||amenity==='arts_centre')return 'social';
  if(amenity==='social_facility'&&['day_care','assisted_living','nursing_home'].includes(social))return 'caregiver';
- if(['hospital','clinic'].includes(amenity)||['hospital','clinic'].includes(health))return 'healthcare';
+ if(['hospital','clinic','doctors'].includes(amenity)||['hospital','clinic','doctor','counselling'].includes(health))return 'healthcare';
  return null;
 }
 function normalizeOSM(element,area){
@@ -83,7 +83,7 @@ function queryOverpass(point,radiusMiles){
  const query='[out:json][timeout:20][maxsize:53687091];('+
  'nwr'+around+'["amenity"~"^(library|community_centre|social_centre|arts_centre|clinic|hospital)$"];'+
  'nwr'+around+'["amenity"="social_facility"]["social_facility"~"^(day_care|assisted_living|nursing_home)$"];'+
- 'nwr'+around+'["healthcare"~"^(clinic|hospital)$"];'+
+ 'nwr'+around+'["healthcare"~"^(clinic|hospital|doctor|counselling)$"];'+
  ');out center 120;';
  return {query,metres,lat,lon};
 }
@@ -115,6 +115,9 @@ async function searchNearby(point,radiusMiles,area,fetcher){
  if(hit&&hit.expires>Date.now())return hit.items;
  const url=OVERPASS+'?data='+encodeURIComponent(q.query);
  const data=await readJson(url,{timeoutMs:24000},fetcher);
+ // Overpass can reply HTTP 200 with an empty elements array AND a timeout
+ // or rate-limit remark. This is a provider failure, not zero local services.
+ if(data?.remark)throw Error('OpenStreetMap data query could not complete: '+String(data.remark).slice(0,180));
  if(!data||!Array.isArray(data.elements))throw Error('Invalid map data');
  const items=[],seen=new Set();
  for(const el of data.elements){

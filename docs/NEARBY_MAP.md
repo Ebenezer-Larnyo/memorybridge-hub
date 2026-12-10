@@ -37,3 +37,15 @@ When the map CDN is unavailable, the map button reports an error and the indepen
 
 ## Tests
 Run `python -m unittest discover -s tests`, `node --check nearby.js`, and with `python -m http.server 8000`, run `python tests/map_smoke.py`. The map test checks privacy defaults, opt-in location, mobile layout and marker controls with a mocked Leaflet renderer. It does *not* certify real-world coordinates, clinical suitability or accessibility for people living with dementia. Conduct user research before making those claims.
+
+## Chicago source-checked expansion — 10 December 2026
+Four official-provider listings are added within five miles of downtown Chicago ZIP code **60602**, to ensure this test search has useful entries even if the public Overpass service is unavailable. This is **not** universal Chicago coverage or a guarantee that the providers accept walk-ins. Addresses are checked against the official websites, while marker coordinates are approximate. Read the posted street address and confirm eligibility with the provider before traveling.
+
+| Entry | Official supporting page |
+| --- | --- |
+| Alzheimer’s Association Illinois Chapter, Chicago office | https://www.alz.org/illinois/about/contact-us |
+| Northwestern Medicine Neurobehavior and Memory Clinic | https://www.nm.org/conditions-and-care-areas/neurosciences/neurobehavior-and-memory-clinic/contact-us |
+| Rush Memory Center, Chicago Paulina | https://www.rush.edu/locations/rush-memory-center-chicago-paulina |
+| Renaissance Court Regional Senior Center (general community activities, not dementia-specific) | https://www.chicago.gov/city/en/depts/fss/provdrs/senior/svcs/regional_senior_centers.html |
+
+The source-checked directory now includes Santa Barbara-area and Chicago examples; worldwide discovery still depends on external map data and provider quotas. The `memory_clinic` category is separate from dementia day programs; clinic evaluation is not equivalent to respite care. Chicago office addresses may not be suitable for unscheduled in-person visits.

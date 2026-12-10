@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-12-10",
-  "coverage": "Santa Barbara, Goleta, Montecito and Carpinteria pilot; not a comprehensive service directory",
+  "coverage": "Source-checked pilot locations around Santa Barbara, Goleta, Montecito, Carpinteria and downtown Chicago, Illinois; worldwide map records are separately discovered and unreviewed",
   "coordinate_notice": "Pins use approximate area-level coordinates. Read the listed street address and use directions for exact navigation.",
   "locations": [
     {
@@ -147,6 +147,78 @@
       "source_checked_on": "2026-12-10",
       "phone": "+18059695063",
       "visit_note": "Check the library calendar before traveling. This is a general community activity."
+    },
+    {
+      "id": "chicago-alz-il",
+      "name": "Alzheimer’s Association — Illinois Chapter",
+      "category": "caregiver",
+      "dementia_specific": true,
+      "description": "Illinois Alzheimer’s Association chapter providing dementia education, caregiver support, resources and program referrals. The Chicago office may not operate as a walk-in care center.",
+      "address": "225 N Michigan Avenue, Floor 17, Chicago, IL 60601, USA",
+      "city": "Chicago",
+      "zip": "60601",
+      "lat": 41.887,
+      "lon": -87.624,
+      "coordinate_quality": "approximate",
+      "website": "https://www.alz.org/illinois",
+      "source_url": "https://www.alz.org/illinois/about/contact-us",
+      "source_checked_on": "2026-12-10",
+      "phone": "+13123358700",
+      "visit_note": "Call 312-335-8700 to confirm office accessibility, whether an in-person visit is appropriate and available support. Helpline: 800-272-3900."
+    },
+    {
+      "id": "chicago-northwestern-memory",
+      "name": "Northwestern Medicine Neurobehavior and Memory Clinic",
+      "category": "memory_clinic",
+      "dementia_specific": true,
+      "description": "Specialty clinic that evaluates cognitive, behavioral and memory-related conditions, including dementia. Clinical consultation requires scheduling; this is not a social drop-in center.",
+      "address": "676 N Saint Clair Street, 13th Floor, Suite 1310, Chicago, IL 60611, USA",
+      "city": "Chicago",
+      "zip": "60611",
+      "lat": 41.895,
+      "lon": -87.623,
+      "coordinate_quality": "approximate",
+      "website": "https://www.nm.org/conditions-and-care-areas/neurosciences/neurobehavior-and-memory-clinic",
+      "source_url": "https://www.nm.org/conditions-and-care-areas/neurosciences/neurobehavior-and-memory-clinic/contact-us",
+      "source_checked_on": "2026-12-10",
+      "phone": "+13126959627",
+      "visit_note": "Arrange a clinical appointment before traveling. Ask about parking, accessibility and referral or insurance requirements."
+    },
+    {
+      "id": "chicago-rush-memory",
+      "name": "Rush Memory Center — Chicago Paulina",
+      "category": "memory_clinic",
+      "dementia_specific": true,
+      "description": "Rush memory clinic offering comprehensive assessments of memory loss and cognitive or behavioral changes, with dementia-focused clinical expertise.",
+      "address": "600 S Paulina Street, Armour Academic Center, Suite 130, Chicago, IL 60612, USA",
+      "city": "Chicago",
+      "zip": "60612",
+      "lat": 41.873,
+      "lon": -87.67,
+      "coordinate_quality": "approximate",
+      "website": "https://www.rush.edu/locations/rush-memory-center-chicago-paulina",
+      "source_url": "https://www.rush.edu/locations/rush-memory-center-chicago-paulina",
+      "source_checked_on": "2026-12-10",
+      "phone": "+13129423333",
+      "visit_note": "Rush states a referral is required. This clinic provides consultation and management recommendations, not ongoing dementia care."
+    },
+    {
+      "id": "chicago-renaissance-seniors",
+      "name": "Renaissance Court Regional Senior Center",
+      "category": "social",
+      "dementia_specific": false,
+      "description": "City of Chicago senior center offering general older-adult recreation, education, wellness and social activities. It is not a verified dementia-specialist program.",
+      "address": "78 E Washington Street, Chicago, IL 60602, USA",
+      "city": "Chicago",
+      "zip": "60602",
+      "lat": 41.884,
+      "lon": -87.625,
+      "coordinate_quality": "approximate",
+      "website": "https://www.chicago.gov/city/en/depts/fss/provdrs/senior/svcs/regional_senior_centers.html",
+      "source_url": "https://www.chicago.gov/city/en/depts/fss/provdrs/senior/svcs/regional_senior_centers.html",
+      "source_checked_on": "2026-12-10",
+      "phone": "+13127444550",
+      "visit_note": "Contact the center for program hours, eligibility and whether a particular general activity is appropriate for your needs."
     }
   ]
 }
