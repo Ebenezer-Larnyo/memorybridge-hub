@@ -5,27 +5,6 @@ const $=id=>document.getElementById(id);
 const section=$('nearby');
 if(!section)return;
 const locationsURL='data/local-places.json';
-const CENTERS={
-  'santa barbara':[34.424,-119.704],
-  'goleta':[34.438,-119.833],
-  'montecito':[34.441,-119.633],
-  'carpinteria':[34.399,-119.520],
-  'isla vista':[34.411,-119.859],
-  '93101':[34.424,-119.704],
-  '93103':[34.426,-119.682],
-  '93105':[34.440,-119.728],
-  '93106':[34.412,-119.848],
-  '93108':[34.440,-119.635],
-  '93109':[34.402,-119.723],
-  '93110':[34.445,-119.753],
-  '93111':[34.442,-119.805],
-  '93117':[34.436,-119.837],
-  '93013':[34.399,-119.520],
-  // Limited trusted fallbacks for frequently searched downtown Chicago.
-  'chicago':[41.884,-87.627],
-  'chicago loop':[41.884,-87.627],
-  '60602':[41.884,-87.627]
-};
 const CATEGORY={
  dementia_care:'Dementia day programs',
  memory_clinic:'Memory and cognitive-care clinics',
@@ -36,7 +15,7 @@ const CATEGORY={
  social:'Community & senior activities',
  healthcare:'Clinics & hospitals (expertise unverified)'
 };
-const FAVORITE_CENTER=[34.429,-119.750];
+const DEFAULT_WORLD_VIEW=[20,0];
 let places=[],pilot=[],online=[],shown=[],origin=null,originLabel='',dataLoaded=false,requestId=0,resultsNotice='',searchState='idle';
 let leaflet=null,map=null,layers=null,markers=new Map(),mapLoading=null,mapVisible=false;
 const e=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
@@ -46,11 +25,6 @@ function miles(a,b,c,d){
  const rad=Math.PI/180;
  const z=Math.sin((c-a)*rad/2)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin((d-b)*rad/2)**2;
  return 3958.7613*2*Math.atan2(Math.sqrt(z),Math.sqrt(1-z));
-}
-function parseArea(s){
- const k=s.trim().toLowerCase().replace(/,\s*(ca|california|usa|us)$/,'');
- const v=CENTERS[k];
- return v?{lat:v[0],lon:v[1],label:s.trim(),coarse:true}:null;
 }
 function directions(item){
  const u=new URL('https://www.google.com/maps/dir/');
@@ -110,7 +84,7 @@ function render(){
    $('nearby-results').append(e('p',message,'nearby-empty'));
  }else shown.forEach(x=>$('nearby-results').append(card(x)));
  if(origin)status('Showing '+shown.length+' places within '+$('nearby-radius').value+' miles of '+originLabel+'. '+resultsNotice+' Distances are straight-line estimates.');
- else status('Showing '+shown.length+' sourced pilot places. Search any city, town or postcode worldwide, or opt into browser location.');
+ else status('Enter a city, town or postcode worldwide and what you want to find. No default location is selected.');
  updateMarkers();
 }
 
@@ -122,7 +96,10 @@ function updateFallback(requestedPlace=''){
  if(!area){a.hidden=true;wrap.hidden=true;return}
  const u=new URL('https://www.google.com/maps/search/');
  u.searchParams.set('api','1');
- u.searchParams.set('query','dementia support near '+area);
+ const typed=$('nearby-search').value.trim();
+ const chosen=$('nearby-kind').selectedOptions[0]?.textContent||'';
+ const concept=typed||($('nearby-kind').value?chosen:'dementia support and community activities');
+ u.searchParams.set('query',concept+' near '+area);
  a.href=u.toString();a.hidden=false;wrap.hidden=false;
 }
 function displayChoices(list){
@@ -134,15 +111,15 @@ function displayChoices(list){
 let locationChoices=[];
 async function discover(point,label){
  const epoch=++requestId;
- origin=point;originLabel=label;online=[];places=pilot.slice();resultsNotice='Searching public OpenStreetMap data…';searchState='loading';
+ origin=point;originLabel=label;online=[];places=[];resultsNotice='Searching public OpenStreetMap data…';searchState='loading';
  updateFallback();render();
  try{
   const G=window.NaviboaGlobalPlaces;
   if(!G)throw Error('World map lookup unavailable');
-  const found=await G.searchNearby(point,Number($('nearby-radius').value),label);
+  const found=await G.searchNearby(point,Number($('nearby-radius').value),label,undefined,$('nearby-search').value.trim());
   if(epoch!==requestId)return;
-  online=found.filter(p=>!G.isPilotDuplicate(p,pilot)).slice(0,120);
-  places=[...pilot,...online];searchState=online.length?'ready':'empty';
+  online=found.slice(0,120);
+  places=online.slice();searchState=online.length?'ready':'empty';
   const capped=Number($('nearby-radius').value)*1609.344>G.MAX_REMOTE_RADIUS_METERS;
   resultsNotice=online.length+' additional community map listings found (not reviewed). '+
    (capped?'Live search radius is limited to about 12 miles per query. Try a neighboring area for wider coverage. ':'')+
@@ -150,8 +127,8 @@ async function discover(point,label){
   render();
  }catch{
   if(epoch!==requestId)return;
-  online=[];places=pilot.slice();searchState='error';
-  resultsNotice='The public map-data provider could not complete this request (unavailable or rate-limited). Source-checked places remain visible; try Google Maps for more options.';
+  online=[];places=[];searchState='error';
+  resultsNotice='The public map-data provider could not complete this request (unavailable or rate-limited). Use the Google Maps search link for live alternatives.';
   render();
  }
 }
@@ -159,8 +136,6 @@ async function setArea(query){
  const G=window.NaviboaGlobalPlaces;
  displayChoices([]);locationChoices=[];
  updateFallback(query);
- const local=parseArea(query);
- if(local){await discover(local,local.label+' area');return}
  if(!G){status('World place search unavailable.');return}
  status('Looking up '+query+' on the map…');
  try{
@@ -217,7 +192,7 @@ function updateMarkers(){
  if(shown.length){
   const bounds=window.L.latLngBounds(shown.map(p=>[p.lat,p.lon]));
   map.fitBounds(bounds.pad(0.17),{maxZoom:13,animate:false});
- }else map.setView(origin?[origin.lat,origin.lon]:FAVORITE_CENTER,10);
+ }else map.setView(origin?[origin.lat,origin.lon]:DEFAULT_WORLD_VIEW,10);
  setTimeout(()=>map.invalidateSize(false),25);
 }
 async function openMap(selected){
@@ -231,7 +206,7 @@ async function openMap(selected){
   try{
    leaflet=await loadLeaflet();
    if(!map){
-     map=leaflet.map('nearby-map',{scrollWheelZoom:false,zoomControl:true}).setView(FAVORITE_CENTER,10);
+     map=leaflet.map('nearby-map',{scrollWheelZoom:false,zoomControl:true}).setView(origin?[origin.lat,origin.lon]:DEFAULT_WORLD_VIEW,origin?10:2);
      leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
        maxZoom:18
@@ -282,7 +257,7 @@ $('nearby-dementia-only').addEventListener('change',render);
 $('nearby-search').addEventListener('input',render);
 $('nearby-clear').addEventListener('click',()=>{
  ++requestId;$('nearby-filters').reset();origin=null;originLabel='';
- online=[];places=pilot.slice();resultsNotice='';locationChoices=[];searchState='idle';
+ online=[];places=[];resultsNotice='';locationChoices=[];searchState='idle';
  displayChoices([]);updateFallback();render();
 });
 $('nearby-use-location').addEventListener('click',()=>{
@@ -308,7 +283,7 @@ window.addEventListener('hashchange',()=>{
 fetch(locationsURL,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Location directory unavailable');return r.json()})
 .then(data=>{
  if(data.version!==1||!Array.isArray(data.locations))throw Error('Location format not supported');
- pilot=data.locations;places=pilot.slice();dataLoaded=true;updateFallback();
+ pilot=[];places=[];dataLoaded=true;updateFallback();
  render();
 }).catch(()=>status('Location directory is temporarily unavailable. Use the public resource library while we restore it.'));
 })();
