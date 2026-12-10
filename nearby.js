@@ -151,7 +151,7 @@ async function discover(point,label){
  }catch{
   if(epoch!==requestId)return;
   online=[];places=pilot.slice();searchState='error';
-  resultsNotice='Public map-data service unavailable or rate-limited. Curated places remain visible when nearby. Try external map search.';
+  resultsNotice='The public map-data provider could not complete this request (unavailable or rate-limited). Source-checked places remain visible; try Google Maps for more options.';
   render();
  }
 }
