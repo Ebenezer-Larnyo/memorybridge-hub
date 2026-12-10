@@ -51,7 +51,7 @@ class LocalPlacesTests(unittest.TestCase):
         for p in self.places:
             if p["category"] in ("book_club","library","social"):
                 self.assertFalse(p["dementia_specific"],p["id"])
-                self.assertNotIn("certified dementia",p["description"].lower())
+                self.assertIn("general",p["description"].lower())
     def test_goleta_library_is_current_temporary_location(self):
         p=next(p for p in self.places if p["id"]=="gvl-express")
         self.assertIn("6500 Hollister",p["address"])
