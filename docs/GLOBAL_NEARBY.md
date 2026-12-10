@@ -28,3 +28,12 @@ Calls happen **once per explicit search/permission**, with a 20 km maximum Overp
 
 ## Tests
 Run `node --test tests/global_places.test.cjs`, `node --check nearby-global.js`, `python -m unittest discover -s tests` and the headless map test (`python tests/map_smoke.py`). Browser tests mock external endpoints so tests are deterministic and cannot overload public map-data providers.
+
+## December 2026 zero-results and ZIP-code regression fix
+A search for Chicago ZIP `60602` exposed an important experience problem: the application could report **0 places** without explaining whether Overpass actually returned zero matching listings, failed its query, or was still loading. When the radius was changed, the UI also displayed a stale-results instruction rather than executing the new search. These cases are now distinguished explicitly. A completed empty Overpass reply is **not evidence that nearby dementia care does not exist**; it only means this provider did not return a matching record. Overpass can also reply with HTTP 200 plus a `remark` describing a timeout/error; the client now treats that as a provider failure, not a successful empty search.
+
+The interface places a prominent **Search for more local dementia services on Google Maps** link *under the results*, available for a searched place even if the geocoder fails. Google Maps and OpenStreetMap contain different listings. Google results **cannot be copied into Naviboa** without authorized access to a Places API provider, with applicable API credentials, licensing, API charges, and publisher review. The Google link is an external user-controlled fallback, not an API integration or evidence of verified status.
+
+Changing radius now explicitly re-runs the nearby lookup for an established place rather than leaving stale results. Auto-refresh uses a direct user interaction, not background polling. Public provider rate limits still apply; frequent manual searches can be rejected. The global query is still capped at 20 km, which the user interface already discloses, even if a larger display-filter radius is selected. The dementia-only filter continues to show only manually sourced, dementia-focused records, not general map facilities. The review dashboard remains private.
+
+A screenshot of **0 places shown** should be diagnosed with the *provider search status*, not interpreted as an assertion that the town/ZIP has no resources. Regression tests now exercise mocked ZIP 60602, HTTP 200 `remark` failure, an actual empty provider response, and a visible fallback.

@@ -54,3 +54,12 @@
 #nearby .nearby-match-wrap label{grid-column:1/-1;font-weight:700}
 #nearby .nearby-match-wrap select{min-height:46px;width:100%;min-width:0;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 12px}
 @media(max-width:660px){#nearby .nearby-match-wrap{grid-template-columns:1fr}#nearby .nearby-match-wrap label{grid-column:1}}
+
+/* Keep the dementia-focused checkbox and its caption horizontally aligned. */
+#nearby .nearby-controls label.nearby-check{display:flex;flex-direction:row;align-items:center;gap:10px}
+#nearby .nearby-controls .nearby-check input{width:20px;height:20px;flex:none;margin:0}
+#nearby #nearby-fallback[hidden],#nearby #nearby-external-link[hidden]{display:none}
+#nearby .nearby-fallback{margin:16px 0 20px;padding:18px 20px;border:1px solid var(--border);background:var(--soft);border-radius:14px}
+#nearby .nearby-fallback p{margin:5px 0 12px;color:var(--ink)}
+#nearby #nearby-external-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;min-height:45px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:750;border-radius:9px}
+#nearby #nearby-external-link:hover{text-decoration:underline}
