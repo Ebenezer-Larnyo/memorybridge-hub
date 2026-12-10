@@ -1,0 +1,50 @@
+
+/* Naviboa Near Me: map-only styles honor global purple and comfort settings. */
+#nearby{scroll-margin-top:18px}
+#nearby .nearby-lead{max-width:58rem}
+#nearby .nearby-intro{padding:17px 18px;border:1px solid var(--border);border-radius:14px;background:var(--soft);margin:14px 0 18px}
+#nearby .nearby-intro p{margin:0}
+#nearby .nearby-controls{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:clamp(16px,3vw,24px);display:grid;grid-template-columns:2fr 1fr 1fr;align-items:end;gap:12px}
+#nearby .nearby-controls label{display:flex;flex-direction:column;gap:6px;font-size:.91rem;font-weight:650;min-width:0}
+#nearby .nearby-controls select,#nearby .nearby-controls input[type=search],#nearby .nearby-controls input[type=text]{width:100%;min-width:0;min-height:46px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:8px 12px;font:inherit}
+#nearby .nearby-control-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#nearby button{min-height:44px;border-radius:9px}
+#nearby .nearby-primary,#nearby .nearby-use{background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);font-weight:700;padding:8px 14px}
+#nearby .nearby-secondary,#nearby .nearby-map-pin{background:var(--surface);color:var(--ink);border:1px solid var(--border);font-weight:650;padding:8px 13px}
+#nearby .nearby-check{display:flex;align-items:center;gap:10px;font-size:.86rem;font-weight:600}
+#nearby .nearby-check input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+#nearby .nearby-check-row{grid-column:1/-1}
+#nearby .nearby-map-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 10px}
+#nearby .nearby-map-header h3{margin:0;font-size:1.28rem}
+#nearby .nearby-map-header button{margin-left:auto}
+#nearby #nearby-map{height:380px;min-height:240px;border:1px solid var(--border);border-radius:13px;z-index:0;background:var(--soft)}
+#nearby #nearby-map-wrap[hidden]{display:none}
+#nearby .nearby-map-credit{font-size:.8rem;color:var(--muted);padding:8px 2px}
+#nearby .nearby-privacy{font-size:.84rem;color:var(--muted);margin:8px 0}
+#nearby #nearby-status,#nearby #nearby-map-status{font-size:.88rem;color:var(--muted);margin:10px 0}
+#nearby #nearby-results{display:grid;grid-template-columns:1fr;gap:12px}
+#nearby .nearby-card{display:flex;flex-direction:column;gap:9px;padding:20px;border-radius:13px;border:1px solid var(--border);background:var(--surface)}
+#nearby .nearby-card-header{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#nearby .nearby-category,#nearby .nearby-tag{border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:600;color:var(--ink);background:var(--soft)}
+#nearby .nearby-tag.specific{background:var(--accent);color:var(--on-accent)}
+#nearby .nearby-card h3{margin:0;line-height:1.25}
+#nearby .nearby-card h3 a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#nearby .nearby-card p{margin:0}
+#nearby .nearby-address{font-weight:650}
+#nearby .nearby-distance{font-weight:700;color:var(--accent)}
+#nearby .nearby-note{background:var(--soft);border-radius:8px;padding:9px 12px}
+#nearby .nearby-meta{font-size:.77rem;color:var(--muted)}
+#nearby .nearby-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#nearby .nearby-actions a,#nearby .nearby-actions button{font-size:.85rem;min-height:44px;padding:9px 12px}
+#nearby .nearby-link{color:var(--accent);border:1px solid var(--border);background:var(--surface);border-radius:9px;text-decoration:none;display:inline-flex;align-items:center;font-weight:650}
+#nearby .nearby-link:hover,#nearby .nearby-map-pin:hover{background:var(--soft)}
+#nearby .nearby-popup{font:inherit;display:grid;gap:4px;min-width:185px}
+#nearby .nearby-popup strong{font-size:.88rem}
+#nearby .nearby-popup p{margin:0}
+#nearby .nearby-popup a{color:#5a2e85}
+#nearby .nearby-popup small{color:#4b4650}
+#nearby .nearby-empty{border:1px dashed var(--border);border-radius:12px;padding:18px}
+#nearby .leaflet-container{font-family:system-ui,sans-serif}
+:root[data-theme=dusk] #nearby .nearby-card h3 a,:root[data-theme=dusk] #nearby .nearby-link{color:var(--accent)}
+:root.contrast #nearby .nearby-tag.specific{border-color:var(--ink)}
+@media(max-width:760px){#nearby .nearby-controls{grid-template-columns:1fr}#nearby .nearby-map-header{align-items:flex-start}#nearby #nearby-map{height:330px}#nearby .nearby-card{padding:16px}}
