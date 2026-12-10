@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"local-places.json"
-CATS={"dementia_care","memory_cafe","caregiver","library","book_club","social"}
+CATS={"dementia_care","memory_cafe","caregiver","library","book_club","social","memory_clinic"}
 
 class LocalPlacesTests(unittest.TestCase):
     @classmethod
@@ -17,6 +17,7 @@ class LocalPlacesTests(unittest.TestCase):
     def test_version_and_pilot_coverage(self):
         self.assertEqual(self.d["version"],1)
         self.assertIn("Santa Barbara",self.d["coverage"])
+        self.assertIn("Chicago",self.d["coverage"])
         self.assertIn("approximate",self.d["coordinate_notice"].lower())
         self.assertGreaterEqual(len(self.places),5)
     def test_each_place_has_checked_publisher_and_public_address(self):
@@ -31,11 +32,11 @@ class LocalPlacesTests(unittest.TestCase):
                 self.assertIs(type(p["dementia_specific"]),bool)
                 self.assertGreater(len(p["name"]),6)
                 self.assertGreater(len(p["description"]),40)
-                self.assertIn("CA",p["address"])
+                self.assertTrue(("CA" in p["address"]) or ("IL" in p["address"]))
                 self.assertIn("USA",p["address"])
                 self.assertRegex(p["zip"],r"^\d{5}$")
-                self.assertTrue(34.3<p["lat"]<34.6)
-                self.assertTrue(-120.0<p["lon"]<-119.4)
+                self.assertTrue((34.3<p["lat"]<34.6 and -120.0<p["lon"]<-119.4) or
+                                (41.7<p["lat"]<42.1 and -87.9<p["lon"]<-87.4))
                 for k in ("source_url","website"):
                     u=urlsplit(p[k]);self.assertEqual(u.scheme,"https");self.assertTrue(u.hostname)
                 day=dt.date.fromisoformat(p["source_checked_on"])
@@ -52,6 +53,16 @@ class LocalPlacesTests(unittest.TestCase):
             if p["category"] in ("book_club","library","social"):
                 self.assertFalse(p["dementia_specific"],p["id"])
                 self.assertIn("general",p["description"].lower())
+    def test_chicago_zip_60602_has_provider_sourced_dementia_resources(self):
+        chicago=[x for x in self.places if x["city"]=="Chicago"]
+        self.assertGreaterEqual(len(chicago),4)
+        self.assertGreaterEqual(sum(x["dementia_specific"] for x in chicago),3)
+        self.assertTrue(any(x["zip"]=="60602" for x in chicago))
+        for item in chicago:
+            self.assertIn("Chicago",item["address"])
+            self.assertEqual(item["coordinate_quality"],"approximate")
+            self.assertIn("https://",item["source_url"])
+        self.assertEqual(sum(x["category"]=="memory_clinic" for x in chicago),2)
     def test_goleta_library_is_current_temporary_location(self):
         p=next(p for p in self.places if p["id"]=="gvl-express")
         self.assertIn("6500 Hollister",p["address"])

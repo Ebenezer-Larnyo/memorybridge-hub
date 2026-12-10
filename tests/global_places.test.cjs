@@ -50,3 +50,18 @@ test('URLs from OSM are sanitized before creating links',()=>{
  const r=api.normalizeOSM({...one,tags:{...one.tags,website:'javascript:alert(1)'}},'Paris');
  assert.equal(r.website,r.osm_url);
 });
+
+test('Overpass 200 response with timeout remark is failure, not zero resources',async()=>{
+ const provider=async()=>({ok:true,json:async()=>({elements:[],remark:'runtime error: Query timed out'})});
+ await assert.rejects(()=>api.searchNearby({lat:41.88,lon:-87.63},5,'Chicago 60602',provider),/could not complete/);
+});
+test('successful empty provider reply remains distinct from an error',async()=>{
+ const provider=async()=>({ok:true,json:async()=>({elements:[]})});
+ const result=await api.searchNearby({lat:41.88,lon:-87.63},6,'Chicago',provider);
+ assert.deepEqual(result,[]);
+});
+test('doctor and memory healthcare map tags are unverified, not certified',()=>{
+ const x=api.normalizeOSM({...one,tags:{name:'Community Medical Clinic',healthcare:'doctor'}},'Chicago');
+ assert.equal(x.category,'healthcare');
+ assert.equal(x.dementia_specific,false);
+});
