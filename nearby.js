@@ -20,10 +20,15 @@ const CENTERS={
   '93110':[34.445,-119.753],
   '93111':[34.442,-119.805],
   '93117':[34.436,-119.837],
-  '93013':[34.399,-119.520]
+  '93013':[34.399,-119.520],
+  // Limited trusted fallbacks for frequently searched downtown Chicago.
+  'chicago':[41.884,-87.627],
+  'chicago loop':[41.884,-87.627],
+  '60602':[41.884,-87.627]
 };
 const CATEGORY={
  dementia_care:'Dementia day programs',
+ memory_clinic:'Memory and cognitive-care clinics',
  memory_cafe:'Memory cafés',
  caregiver:'Caregiver support',
  library:'Libraries',
