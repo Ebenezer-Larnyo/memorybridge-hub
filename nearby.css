@@ -48,3 +48,9 @@
 :root[data-theme=dusk] #nearby .nearby-card h3 a,:root[data-theme=dusk] #nearby .nearby-link{color:var(--accent)}
 :root.contrast #nearby .nearby-tag.specific{border-color:var(--ink)}
 @media(max-width:760px){#nearby .nearby-controls{grid-template-columns:1fr}#nearby .nearby-map-header{align-items:flex-start}#nearby #nearby-map{height:330px}#nearby .nearby-card{padding:16px}}
+
+#nearby .nearby-match-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;background:var(--soft);border:1px solid var(--border);padding:15px;border-radius:12px;margin:12px 0}
+#nearby .nearby-match-wrap[hidden]{display:none}
+#nearby .nearby-match-wrap label{grid-column:1/-1;font-weight:700}
+#nearby .nearby-match-wrap select{min-height:46px;width:100%;min-width:0;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 12px}
+@media(max-width:660px){#nearby .nearby-match-wrap{grid-template-columns:1fr}#nearby .nearby-match-wrap label{grid-column:1}}
