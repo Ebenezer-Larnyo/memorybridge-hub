@@ -4,7 +4,7 @@
    No API calls happen on load; no persistent location storage. */
 (function(root){
 const PHOTON='https://photon.komoot.io/api/';
-const OVERPASS='https://overpass-api.de/api/interpreter';
+const OVERPASS_SERVERS=['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter'];
 const MAX_REMOTE_RADIUS_METERS=20000;
 const cache=new Map();
 function range(n,min,max){return typeof n==='number'&&Number.isFinite(n)&&n>=min&&n<=max}
@@ -78,9 +78,9 @@ function normalizePhoton(data){
  }
  return out;
 }
-function queryOverpass(point,radiusMiles,searchTerm=''){
+function queryOverpass(point,radiusMiles,searchTerm='',maxRadius=MAX_REMOTE_RADIUS_METERS){
  const {lat,lon}=coords(point);
- const metres=Math.min(MAX_REMOTE_RADIUS_METERS,Math.max(1600,Math.round(Number(radiusMiles)*1609.344)||10000));
+ const metres=Math.min(maxRadius,Math.max(1600,Math.round(Number(radiusMiles)*1609.344)||10000));
  // Narrow OSM categories, finite search radius, hard 120-feature response cap.
  const around='(around:'+metres+','+lat+','+lon+')';
  const words=String(searchTerm||'').trim().slice(0,70).replace(/[^a-zA-Z0-9 à-ÿ'-]/g,' ').trim();
@@ -120,18 +120,29 @@ async function searchNearby(point,radiusMiles,area,fetcher,searchTerm=''){
  const key='osm:'+q.lat+','+q.lon+':'+q.metres+':'+String(searchTerm).toLowerCase();
  const hit=cache.get(key);
  if(hit&&hit.expires>Date.now())return hit.items;
- const url=OVERPASS+'?data='+encodeURIComponent(q.query);
- const data=await readJson(url,{timeoutMs:24000},fetcher);
- // Overpass can reply HTTP 200 with an empty elements array AND a timeout
- // or rate-limit remark. This is a provider failure, not zero local services.
- if(data?.remark)throw Error('OpenStreetMap data query could not complete: '+String(data.remark).slice(0,180));
- if(!data||!Array.isArray(data.elements))throw Error('Invalid map data');
+ // Public Overpass hosts can be rate-limited; retry via an independent provider,
+ // then reduce the query size instead of returning a misleading empty directory.
+ let data=null,lastError=null,effectiveRadius=q.metres;
+ const attempts=[
+   {server:OVERPASS_SERVERS[0],query:q.query,radius:q.metres},
+   {server:OVERPASS_SERVERS[1],query:q.query,radius:q.metres},
+   {server:OVERPASS_SERVERS[0],query:queryOverpass(point,radiusMiles,searchTerm,5000).query,radius:5000},
+   {server:OVERPASS_SERVERS[1],query:queryOverpass(point,radiusMiles,searchTerm,5000).query,radius:5000}
+ ];
+ for(const attempt of attempts){
+  try{
+   const candidate=await readJson(attempt.server+'?data='+encodeURIComponent(attempt.query),{timeoutMs:13000},fetcher);
+   if(!candidate||!Array.isArray(candidate.elements)||candidate.remark)throw Error('Map provider did not complete query');
+   data=candidate;effectiveRadius=attempt.radius;break;
+  }catch(err){lastError=err}
+ }
+ if(!data)throw lastError||Error('All map providers are unavailable');
  const items=[],seen=new Set();
  for(const el of data.elements){
   const p=normalizeOSM(el,area);
   if(p&&!seen.has(p.id)){items.push(p);seen.add(p.id)}
  }
- cache.set(key,{items,expires:Date.now()+15*60*1000});
+ cache.set(key,{items,expires:Date.now()+15*60*1000,effectiveRadius});
  return items;
 }
 function isPilotDuplicate(p,pilots){
