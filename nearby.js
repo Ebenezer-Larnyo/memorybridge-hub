@@ -97,7 +97,7 @@ function updateFallback(requestedPlace=''){
  u.searchParams.set('api','1');
  const typed=$('nearby-search').value.trim();
  const chosen=$('nearby-kind').selectedOptions[0]?.textContent||'';
- const concept=typed||($('nearby-kind').value?chosen:'dementia support and community activities');
+ const concept=typed||($('nearby-kind').value?chosen:($('nearby-dementia-only').checked?'dementia support services':'dementia care memory clinic caregiver support community activities'));
  u.searchParams.set('query',concept+' near '+area);
  a.href=u.toString();a.hidden=false;wrap.hidden=false;
 }
@@ -120,7 +120,7 @@ async function discover(point,label){
   online=found.slice(0,120);
   places=online.slice();searchState=online.length?'ready':'empty';
   const capped=Number($('nearby-radius').value)*1609.344>G.MAX_REMOTE_RADIUS_METERS;
-  resultsNotice=online.length+' additional community map listings found (not reviewed). '+
+  resultsNotice=online.length+' public map listings found (not reviewed). '+
    (capped?'Live search radius is limited to about 12 miles per query. Try a neighboring area for wider coverage. ':'')+
    'Dementia expertise and accessibility are unverified.';
   render();
@@ -249,10 +249,11 @@ $('nearby-confirm').addEventListener('click',()=>{
  displayChoices([]);discover(place,place.label);
 });
 $('nearby-kind').addEventListener('change',()=>{updateFallback($('nearby-area').value);render()});
+$('nearby-area').addEventListener('input',()=>updateFallback($('nearby-area').value));
 $('nearby-radius').addEventListener('change',()=>{
  render();if(origin)discover(origin,originLabel);
 });
-$('nearby-dementia-only').addEventListener('change',render);
+$('nearby-dementia-only').addEventListener('change',()=>{updateFallback($('nearby-area').value);render()});
 $('nearby-search').addEventListener('input',()=>{updateFallback($('nearby-area').value);render()});
 $('nearby-clear').addEventListener('click',()=>{
  ++requestId;$('nearby-filters').reset();origin=null;originLabel='';
