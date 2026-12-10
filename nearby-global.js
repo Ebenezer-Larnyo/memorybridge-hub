@@ -36,13 +36,16 @@ function normalizeOSM(element,area){
  const lat=Number.isFinite(element.lat)?element.lat:element.center?.lat;
  const lon=Number.isFinite(element.lon)?element.lon:element.center?.lon;
  if(!range(lat,-90,90)||!range(lon,-180,180))return null;
- const c=category(t);
+ let c=category(t);
+ if(!c && /dementia|alzheimer|memory caf[eé]|memory clinic/i.test(String(t.name||'')))c='memory_cafe';
+ else if(!c && /book club|reading group/i.test(String(t.name||'')))c='book_club';
+ else if(!c && /caregiver|carer support|support group/i.test(String(t.name||'')))c='caregiver';
  const name=typeof t.name==='string'?t.name.trim().slice(0,120):'';
  if(!c||name.length<3)return null;
  const osmUrl='https://www.openstreetmap.org/'+element.type+'/'+element.id;
  const sourceWebsite=safeUrl(t.website||t['contact:website']);
  const site=sourceWebsite||osmUrl;
- const serviceTitle={library:'Public library (services unverified)',book_club:'Book club (not dementia-specific)',social:'Community activity venue (programs unverified)',caregiver:'Care facility (services unverified)',healthcare:'Health facility (dementia expertise unverified)'}[c];
+ const serviceTitle={memory_cafe:'Dementia or memory-related venue (programs unverified)',library:'Public library (services unverified)',book_club:'Book club (not dementia-specific)',social:'Community activity venue (programs unverified)',caregiver:'Care facility (services unverified)',healthcare:'Health facility (dementia expertise unverified)'}[c];
  return {
   id:'osm-'+element.type+'-'+element.id,
   name,category:c,dementia_specific:false,
@@ -75,15 +78,19 @@ function normalizePhoton(data){
  }
  return out;
 }
-function queryOverpass(point,radiusMiles){
+function queryOverpass(point,radiusMiles,searchTerm=''){
  const {lat,lon}=coords(point);
  const metres=Math.min(MAX_REMOTE_RADIUS_METERS,Math.max(1600,Math.round(Number(radiusMiles)*1609.344)||10000));
  // Narrow OSM categories, finite search radius, hard 120-feature response cap.
  const around='(around:'+metres+','+lat+','+lon+')';
+ const words=String(searchTerm||'').trim().slice(0,70).replace(/[^a-zA-Z0-9 à-ÿ'-]/g,' ').trim();
+ const safe=words.replace(/[\\"']/g,'').replace(/\\s+/g,' ');
+ const custom=safe.length>=3?'nwr'+around+'["name"~"'+safe+'",i];':'';
  const query='[out:json][timeout:20][maxsize:53687091];('+
  'nwr'+around+'["amenity"~"^(library|community_centre|social_centre|arts_centre|clinic|hospital)$"];'+
  'nwr'+around+'["amenity"="social_facility"]["social_facility"~"^(day_care|assisted_living|nursing_home)$"];'+
  'nwr'+around+'["healthcare"~"^(clinic|hospital|doctor|counselling)$"];'+
+ custom+
  ');out center 120;';
  return {query,metres,lat,lon};
 }
@@ -108,9 +115,9 @@ async function searchLocation(search,fetcher){
  cache.set(cacheKey,results);
  return results;
 }
-async function searchNearby(point,radiusMiles,area,fetcher){
- const q=queryOverpass(point,radiusMiles);
- const key='osm:'+q.lat+','+q.lon+':'+q.metres;
+async function searchNearby(point,radiusMiles,area,fetcher,searchTerm=''){
+ const q=queryOverpass(point,radiusMiles,searchTerm);
+ const key='osm:'+q.lat+','+q.lon+':'+q.metres+':'+String(searchTerm).toLowerCase();
  const hit=cache.get(key);
  if(hit&&hit.expires>Date.now())return hit.items;
  const url=OVERPASS+'?data='+encodeURIComponent(q.query);
