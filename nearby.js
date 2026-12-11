@@ -36,7 +36,7 @@
    u.searchParams.set('key',key);u.searchParams.set('q',query);
    const frame=document.createElement('iframe');
    frame.title='Google Maps results for '+query;
-   frame.src=u.href;frame.loading='lazy';frame.referrerPolicy='no-referrer-when-downgrade';
+   frame.src=u.href;frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';
    frame.allowFullscreen=true;frame.style.cssText='width:100%;height:440px;border:0;border-radius:12px';
    map.replaceChildren(frame);mapwrap.hidden=false;
    $('nearby-status').textContent='Showing Google Maps search for '+query+'. Results and directions are provided by Google.';
@@ -44,7 +44,7 @@
    $('nearby-toggle-map').hidden=false;$('nearby-toggle-map').textContent='Hide Google map';$('nearby-toggle-map').setAttribute('aria-expanded','true');
   }else{
    map.replaceChildren();mapwrap.hidden=true;
-   $('nearby-status').textContent='Your search is ready in Google Maps: '+query+'. Select the purple button to view matching places, reviews and directions.';
+   $('nearby-status').textContent='Google Maps search ready for '+query+'. Use the purple button to see matching places, contact details and directions.';
    $('nearby-map-status').textContent='';
    $('nearby-toggle-map').hidden=true;
    const p=document.createElement('p');
