@@ -10,6 +10,9 @@ Status assessed: December 10, 2026. Implemented software does not imply clinical
 - [x] No paid Google Places API calls from the Nearby feature.
 - [x] Public reviewer workspace replaced with a restriction notice. Private admin portal code prepared separately.
 
+## Review work started
+- Batch 01 triage (20 highest-priority queued entries): [RESOURCE_REVIEW_BATCH_01.md](RESOURCE_REVIEW_BATCH_01.md). Triage notes are not human approvals; do not copy them to the review ledger.
+
 ## Priorities before broad public promotion
 - [ ] Independently human-review an initial prioritized sample of 30–50 resources; retain evidence and adjudicate disagreement.
 - [ ] Audit source accuracy, accessibility, privacy, geographic applicability, broken links and medical safety.
