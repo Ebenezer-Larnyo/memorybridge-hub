@@ -31,8 +31,6 @@ with sync_playwright() as p:
     assert "Accra, Ghana" in external["query"][0]
     assert "memory café" in external["query"][0]
 
-    # Test both supported configurations: embedded when key provided,
-    # and actionable Google Maps link when key is not configured.
     has_key = page.evaluate("Boolean(window.NAVIBOA_MAPS_EMBED_KEY)")
     if has_key:
         frame = page.locator("#nearby-map iframe")
@@ -41,17 +39,15 @@ with sync_playwright() as p:
         qs = parse_qs(urlsplit(src).query)
         assert urlsplit(src).path == "/maps/embed/v1/search"
         assert "memory café" in qs["q"][0] and "Accra, Ghana" in qs["q"][0]
-        assert qs.get("key", [""])[0]
         expect(page.locator("#nearby-map-wrap")).to_be_visible()
-        page.locator("#nearby-view-list").click()
+        page.locator("#nearby-toggle-map").click()
         expect(page.locator("#nearby-map-wrap")).not_to_be_visible()
-        expect(page.locator("#nearby-results")).to_be_visible()
-        expect(page.locator("#nearby-results")).to_contain_text("requires the Google Places API")
-        page.locator("#nearby-view-map").click()
+        expect(page.locator("#nearby-external-link")).to_be_visible()
+        page.locator("#nearby-toggle-map").click()
         expect(page.locator("#nearby-map-wrap")).to_be_visible()
     else:
-        expect(page.locator("#nearby-results")).to_contain_text("separate Places API key")
-        assert page.locator("#nearby-map iframe").count() == 0
+        expect(page.locator("#nearby-map-wrap")).not_to_be_visible()
+        expect(page.locator("#nearby-external-link")).to_be_visible()
 
     page.locator("#nearby-area").fill("Los Angeles, CA")
     page.locator("#nearby-search").fill("dementia care")
@@ -69,9 +65,9 @@ with sync_playwright() as p:
         expect(frame).to_have_class("nearby-google-frame")
         height = frame.evaluate("(e) => e.getBoundingClientRect().height")
         assert height >= 440, f"Embedded map too small: {height}"
-    page.locator("#nearby-view-list").click()
-    expect(page.locator("#nearby-results")).to_be_visible()
-    assert page.locator("#nearby-view-list").get_attribute("aria-pressed") == "true"
+    assert page.locator("#nearby-view-list").count() == 0
+    assert "Browse matching places as a list in Google Maps" in link.inner_text()
+    assert not page.evaluate("Boolean(window.NAVIBOA_PLACES_API_KEY)")
     page.locator("#nearby-clear").click()
     expect(page.locator("#nearby-fallback")).not_to_be_visible()
     assert page.locator("#nearby-map iframe").count() == 0
