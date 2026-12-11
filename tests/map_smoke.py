@@ -43,10 +43,14 @@ with sync_playwright() as p:
         assert "memory café" in qs["q"][0] and "Accra, Ghana" in qs["q"][0]
         assert qs.get("key", [""])[0]
         expect(page.locator("#nearby-map-wrap")).to_be_visible()
-        page.locator("#nearby-toggle-map").click()
+        page.locator("#nearby-view-list").click()
         expect(page.locator("#nearby-map-wrap")).not_to_be_visible()
+        expect(page.locator("#nearby-results")).to_be_visible()
+        expect(page.locator("#nearby-results")).to_contain_text("requires the Google Places API")
+        page.locator("#nearby-view-map").click()
+        expect(page.locator("#nearby-map-wrap")).to_be_visible()
     else:
-        expect(page.locator("#nearby-status")).to_contain_text("Google Maps search ready")
+        expect(page.locator("#nearby-results")).to_contain_text("separate Places API key")
         assert page.locator("#nearby-map iframe").count() == 0
 
     page.locator("#nearby-area").fill("Los Angeles, CA")
@@ -65,6 +69,9 @@ with sync_playwright() as p:
         expect(frame).to_have_class("nearby-google-frame")
         height = frame.evaluate("(e) => e.getBoundingClientRect().height")
         assert height >= 440, f"Embedded map too small: {height}"
+    page.locator("#nearby-view-list").click()
+    expect(page.locator("#nearby-results")).to_be_visible()
+    assert page.locator("#nearby-view-list").get_attribute("aria-pressed") == "true"
     page.locator("#nearby-clear").click()
     expect(page.locator("#nearby-fallback")).not_to_be_visible()
     assert page.locator("#nearby-map iframe").count() == 0
