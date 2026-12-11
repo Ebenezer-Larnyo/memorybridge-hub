@@ -45,3 +45,18 @@
  #nearby .nearby-control-actions button:first-child{grid-column:auto}
  #nearby #nearby-map{height:470px}
 }
+
+/* Live list-view controls and Google Places result cards */
+#nearby #nearby-view-controls[hidden],#nearby #nearby-results[hidden]{display:none}
+#nearby .nearby-view-controls{display:flex;gap:6px;align-items:center}
+#nearby .nearby-view-controls button{min-height:42px;border-radius:9px;padding:8px 16px;font-weight:700}
+#nearby .nearby-view-controls button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#nearby #nearby-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin:12px 0 16px}
+#nearby .nearby-list-count,#nearby .nearby-list-credit,#nearby .nearby-empty{grid-column:1/-1}
+#nearby .nearby-list-count{font-size:.88rem;color:var(--muted);margin:0}
+#nearby .nearby-result-card{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--border);background:var(--surface);border-radius:12px;min-width:0}
+#nearby .nearby-result-card h4{font-size:1.04rem;line-height:1.35;margin:0;overflow-wrap:anywhere}
+#nearby .nearby-result-card p{font-size:.9rem;margin:0}
+#nearby .nearby-list-link{display:inline-flex;margin-top:auto;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#nearby .nearby-list-credit{font-size:.78rem;color:var(--muted);margin:2px 0}
+@media(max-width:700px){#nearby .nearby-view-controls{width:100%}#nearby .nearby-view-controls button{flex:1}}
