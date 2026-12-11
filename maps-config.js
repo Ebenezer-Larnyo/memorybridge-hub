@@ -5,4 +5,4 @@
  * Note: Maps Embed API keys are visible to browsers by design; restrictions
  * are essential. Never place server-side secrets here.
  */
-window.NAVIBOA_MAPS_EMBED_KEY = '';
+window.NAVIBOA_MAPS_EMBED_KEY = 'AIzaSyAH8Tl1tJ3-qJ0iQ_PMYtzaZUrjZUXqPVU';
