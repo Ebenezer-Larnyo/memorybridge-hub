@@ -17,6 +17,8 @@ with sync_playwright() as p:
     page.locator("nav a[data-view=nearby]").click()
     expect(page.locator("#nearby")).to_be_visible()
     assert page.locator("#nearby-radius").count() == 0, "Legacy radius selector returned"
+    assert page.locator("[data-nearby-kind]").count() >= 6
+    assert page.locator("#nearby-map-wrap").is_hidden()
     assert "OpenStreetMap" not in page.locator("#nearby").inner_text(), "Legacy OpenStreetMap copy returned"
     assert page.locator("#nearby-map iframe").count() == 0, "Map must not load without search"
 
@@ -53,6 +55,16 @@ with sync_playwright() as p:
     qs = parse_qs(urlsplit(link.get_attribute("href")).query)
     assert "Los Angeles, CA" in qs["query"][0]
     assert "dementia care" in qs["query"][0]
+    page.locator("[data-nearby-kind=memory_cafe]").click()
+    quick = parse_qs(urlsplit(link.get_attribute("href")).query)
+    assert "memory café" in quick["query"][0]
+    assert "Los Angeles, CA" in quick["query"][0]
+    expect(page.locator("[data-nearby-kind=memory_cafe]")).to_have_attribute("aria-pressed", "true")
+    if has_key:
+        frame = page.locator("#nearby-map iframe")
+        expect(frame).to_have_class("nearby-google-frame")
+        height = frame.evaluate("(e) => e.getBoundingClientRect().height")
+        assert height >= 440, f"Embedded map too small: {height}"
     page.locator("#nearby-clear").click()
     expect(page.locator("#nearby-fallback")).not_to_be_visible()
     assert page.locator("#nearby-map iframe").count() == 0
