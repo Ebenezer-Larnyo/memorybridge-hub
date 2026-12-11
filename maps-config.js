@@ -7,8 +7,3 @@
  */
 window.NAVIBOA_MAPS_EMBED_KEY = 'AIzaSyAH8Tl1tJ3-qJ0iQ_PMYtzaZUrjZUXqPVU';
 
-/* Optional live list view. Create a SEPARATE website-restricted key allowed for
- * Maps JavaScript API + Places API (New). These calls can incur charges.
- * Leave empty to keep list lookup disabled (the map still works).
- * Do not use the Embed-only key for Places requests. */
-window.NAVIBOA_PLACES_API_KEY = '';
