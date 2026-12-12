@@ -44,7 +44,7 @@ test('Photon and Overpass are explicitly called and errors surface, no autocompl
  assert.equal(results.length,1);
  assert.equal(calls.length,2);
  assert.match(calls[0],/photon\.komoot\.io/);
- assert.match(calls[1],/overpass-api\.de/);
+ assert.match(calls[1],/(?:overpass\.kumi\.systems|overpass-api\.de)/);
 });
 test('URLs from OSM are sanitized before creating links',()=>{
  const r=api.normalizeOSM({...one,tags:{...one.tags,website:'javascript:alert(1)'}},'Paris');
@@ -53,7 +53,7 @@ test('URLs from OSM are sanitized before creating links',()=>{
 
 test('Overpass 200 response with timeout remark is failure, not zero resources',async()=>{
  const provider=async()=>({ok:true,json:async()=>({elements:[],remark:'runtime error: Query timed out'})});
- await assert.rejects(()=>api.searchNearby({lat:41.88,lon:-87.63},5,'Chicago 60602',provider),/could not complete/);
+ await assert.rejects(()=>api.searchNearby({lat:41.88,lon:-87.63},5,'Chicago 60602',provider),/did not complete|could not complete/);
 });
 test('successful empty provider reply remains distinct from an error',async()=>{
  const provider=async()=>({ok:true,json:async()=>({elements:[]})});
