@@ -424,3 +424,121 @@ footer a{color:#fff}
 :root[data-theme=dusk] .hero.hero-redesign h1,
 :root[data-theme=dusk] .hero.hero-redesign .lead,
 :root[data-theme=dusk] .hero.hero-redesign .hero-eyebrow{color:var(--ink)}
+
+
+/* Final borderless full-viewport hero: landscape flows into the website. */
+html,body{overflow-x:clip}
+main#top{isolation:isolate}
+main#top > .hero.hero-redesign{
+  box-sizing:border-box;
+  width:100vw;
+  max-width:none;
+  position:relative;
+  left:50%;
+  margin-left:-50vw;
+  margin-right:0;
+  margin-top:0;
+  margin-bottom:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  overflow:hidden;
+  min-height:0;
+  background-color:#f3e5f9;
+  background-image:linear-gradient(to bottom,rgba(250,237,253,.10) 0%,rgba(250,237,253,.04) 55%,rgba(250,237,253,.12) 100%),url("assets/naviboa-integrated-landscape.svg");
+  background-size:cover,cover;
+  background-position:center top,center 45%;
+  background-repeat:no-repeat;
+}
+main#top > .hero.hero-redesign .hero-copy{
+  max-width:870px;
+  padding-top:clamp(30px,4.4vw,60px);
+  padding-bottom:6px;
+}
+main#top > .hero.hero-redesign .hero-illustration{
+  width:min(100%,1448px);
+  align-self:center;
+  flex:0 0 auto;
+  min-height:0;
+  height:auto;
+  background:none!important;
+  margin-top:0;
+  line-height:0;
+  overflow:hidden;
+}
+main#top > .hero.hero-redesign .hero-family-photo{
+  width:100%;
+  max-width:none;
+  margin:0;
+  height:auto;
+  display:block;
+  object-fit:contain;
+  object-position:center bottom;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.55) 9%,#000 21%,#000 87%,rgba(0,0,0,.96) 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.55) 9%,#000 21%,#000 87%,rgba(0,0,0,.96) 100%);
+}
+main#top > .hero.hero-redesign::after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:auto 0 0;
+  height:clamp(20px,4vw,60px);
+  pointer-events:none;
+  background:linear-gradient(to bottom,transparent,#faf8fd 98%);
+}
+main#top > .trustbar{
+  position:relative;
+  z-index:3;
+  background:linear-gradient(to bottom,#faf8fd,#faf8fd);
+  margin-top:0;
+  border:0;
+  padding-top:20px;
+}
+@media(min-width:1020px){
+  main#top > .hero.hero-redesign .hero-illustration{width:min(100%,1300px)}
+  main#top > .hero.hero-redesign .hero-copy{padding-bottom:12px}
+}
+@media(max-width:720px){
+  main#top > .hero.hero-redesign{
+    margin:0 0 0 -50vw;
+    border-radius:0;
+    background-position:center top,31% top;
+  }
+  main#top > .hero.hero-redesign .hero-copy{
+    padding:clamp(23px,5vw,36px) 18px 8px;
+    max-width:590px;
+  }
+  main#top > .hero.hero-redesign .hero-illustration{
+    width:120%;
+    max-width:none;
+    margin-left:-10%;
+    margin-top:8px;
+  }
+  main#top > .hero.hero-redesign .hero-family-photo{
+    width:100%;
+    margin:0;
+  }
+  main#top > .hero.hero-redesign::after{height:24px}
+  main#top > .trustbar{padding-top:12px}
+}
+@media(max-width:370px){
+  main#top > .hero.hero-redesign .hero-illustration{width:132%;margin-left:-16%}
+}
+.hide-art main#top > .hero.hero-redesign{
+  background-image:none!important;
+  background-color:var(--soft)!important;
+}
+.hide-art main#top > .hero.hero-redesign::after{display:none}
+:root[data-theme=dusk] main#top > .hero.hero-redesign,
+:root.contrast main#top > .hero.hero-redesign{
+  background-image:none!important;
+  background-color:var(--surface)!important;
+}
+@media print{
+  main#top > .hero.hero-redesign{
+    width:100%!important;left:auto!important;margin:0!important;
+    border-radius:0!important;
+    background-size:cover!important;
+  }
+}
