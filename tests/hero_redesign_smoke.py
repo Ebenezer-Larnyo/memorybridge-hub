@@ -37,6 +37,11 @@ try:
             scene=page.locator(".hero-redesign").evaluate("(e)=>getComputedStyle(e).backgroundImage")
             assert "naviboa-integrated-landscape.svg" in scene, "Integrated landscape background not loaded"
             assert page.locator(".hero-family-photo").is_visible(), "HD family image is hidden"
+            geometry=page.locator(".hero-redesign").evaluate("(e)=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {left:r.left,right:r.right,radius:s.borderTopLeftRadius,border:s.borderTopWidth}}")
+            assert abs(geometry["left"])<3 and abs(geometry["right"]-width)<3, f"Hero not full-bleed: {geometry}"
+            assert geometry["radius"]=="0px" and geometry["border"]=="0px", f"Hero still framed: {geometry}"
+            assert page.locator(".trustbar").is_visible(), "Transition into resources is missing"
+
 
             bg=page.locator(".hero-illustration").evaluate("(e)=>getComputedStyle(e).backgroundImage")
             assert bg == "none", "Legacy compressed family background must be removed"
