@@ -1,0 +1,23 @@
+name: Check illustrated Naviboa homepage
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'style.css'
+      - 'tests/hero_redesign_smoke.py'
+      - '.github/workflows/hero-redesign-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hero-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/hero_redesign_smoke.py
