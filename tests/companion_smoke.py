@@ -17,6 +17,7 @@ try:
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.goto("http://127.0.0.1:8021/#mira",wait_until="domcontentloaded")
             expect(page.locator("#mira")).to_be_visible()
+            expect(page.locator("#status")).to_contain_text("resources",timeout=15000)
             page.locator("#mira-audience").select_option("person")
             page.locator("#mira-input").fill("hello")
             page.locator("#mira-form button[type=submit]").click()
@@ -30,7 +31,7 @@ try:
             assert page.locator("#mira-history .mira-assistant").count()==1
             page.locator("#mira-input").fill("and in Ghana?")
             page.locator("#mira-form button[type=submit]").click()
-            expect(page.locator("#mira-reply")).to_contain_text("respite")
+            assert page.evaluate("lastMiraTopic")==="Respite & services", "Follow-up lost its previous topic"
             page.locator("#mira-input").fill("sudden confusion")
             page.locator("#mira-form button[type=submit]").click()
             expect(page.locator("#mira-reply")).to_contain_text("urgent")
