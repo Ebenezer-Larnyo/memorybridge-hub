@@ -3,83 +3,83 @@
   "review_index": {},
   "auto_screen_index": {
     "https://www.who.int/publications/i/item/9789241515863": {
-      "screened_on": "2026-12-11",
-      "link_checked_on": "2026-12-11",
+      "screened_on": "2026-12-12",
+      "link_checked_on": "2026-12-12",
       "scope": "publisher, URL and directory metadata only; NOT clinical or human review"
     },
     "https://www.alz.org/help-support/resources": {
-      "screened_on": "2026-12-11",
-      "link_checked_on": "2026-12-11",
+      "screened_on": "2026-12-12",
+      "link_checked_on": "2026-12-12",
       "scope": "publisher, URL and directory metadata only; NOT clinical or human review"
     },
     "https://www.alz.org/help-support/resources/care-education-resources": {
-      "screened_on": "2026-12-11",
-      "link_checked_on": "2026-12-11",
+      "screened_on": "2026-12-12",
+      "link_checked_on": "2026-12-12",
       "scope": "publisher, URL and directory metadata only; NOT clinical or human review"
     },
     "https://www.alzint.org/": {
-      "screened_on": "2026-12-11",
-      "link_checked_on": "2026-12-11",
+      "screened_on": "2026-12-12",
+      "link_checked_on": "2026-12-12",
       "scope": "publisher, URL and directory metadata only; NOT clinical or human review"
     },
     "https://www.dementia.org.au/": {
-      "screened_on": "2026-12-11",
-      "link_checked_on": "2026-12-11",
+      "screened_on": "2026-12-12",
+      "link_checked_on": "2026-12-12",
       "scope": "publisher, URL and directory metadata only; NOT clinical or human review"
     },
     "https://www.cdc.gov/alzheimers-dementia/": {
-      "screened_on": "2026-12-11",
-      "link_checked_on": "2026-12-11",
+      "screened_on": "2026-12-12",
+      "link_checked_on": "2026-12-12",
       "scope": "publisher, URL and directory metadata only; NOT clinical or human review"
     },
     "https://www.alzint.org/our-members/": {
-      "screened_on": "2026-12-11",
-      "link_checked_on": "2026-12-11",
+      "screened_on": "2026-12-12",
+      "link_checked_on": "2026-12-12",
       "scope": "publisher, URL and directory metadata only; NOT clinical or human review"
     },
     "https://www.caregiver.va.gov/": {
-      "screened_on": "2026-12-11",
-      "link_checked_on": "2026-12-11",
+      "screened_on": "2026-12-12",
+      "link_checked_on": "2026-12-12",
       "scope": "publisher, URL and directory metadata only; NOT clinical or human review"
     },
     "https://www.alz.org/help-support/caregiving": {
-      "screened_on": "2026-12-11",
-      "link_checked_on": "2026-12-11",
+      "screened_on": "2026-12-12",
+      "link_checked_on": "2026-12-12",
       "scope": "publisher, URL and directory metadata only; NOT clinical or human review"
     },
     "https://www.alz.org/help-support/caregiving/safety": {
-      "screened_on": "2026-12-11",
-      "link_checked_on": "2026-12-11",
+      "screened_on": "2026-12-12",
+      "link_checked_on": "2026-12-12",
       "scope": "publisher, URL and directory metadata only; NOT clinical or human review"
     },
     "https://www.alz.org/alzheimers-dementia/how-alzheimers-impacts-different-groups/black-americans": {
-      "screened_on": "2026-12-11",
-      "link_checked_on": "2026-12-11",
+      "screened_on": "2026-12-12",
+      "link_checked_on": "2026-12-12",
       "scope": "publisher, URL and directory metadata only; NOT clinical or human review"
     },
     "https://www.usagainstalzheimers.org/": {
-      "screened_on": "2026-12-11",
-      "link_checked_on": "2026-12-11",
+      "screened_on": "2026-12-12",
+      "link_checked_on": "2026-12-12",
       "scope": "publisher, URL and directory metadata only; NOT clinical or human review"
     },
     "https://www.nccih.nih.gov/": {
-      "screened_on": "2026-12-11",
-      "link_checked_on": "2026-12-11",
+      "screened_on": "2026-12-12",
+      "link_checked_on": "2026-12-12",
       "scope": "publisher, URL and directory metadata only; NOT clinical or human review"
     }
   },
   "stats": {
-    "total": 284,
+    "total": 285,
     "human_reviewed_current": 0,
     "review_due": 0,
     "needs_revision": 0,
     "excluded": 0,
-    "awaiting_review": 284,
-    "link_checked": 251,
+    "awaiting_review": 285,
+    "link_checked": 252,
     "descriptions_missing": 57,
     "language_untagged": 142,
     "automated_screened": 13,
-    "manual_screen_pending": 271
+    "manual_screen_pending": 272
   },
   "review_scope": "Human-reviewed means documented human directory assessment. Automatic screening checks only publisher, link recency and metadata, not the medical correctness of a page."
 }
