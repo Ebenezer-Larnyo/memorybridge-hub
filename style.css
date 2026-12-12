@@ -65,3 +65,20 @@ footer a{color:#fff}
 :root.contrast .crisis a{color:#4a1369}
 :root[data-theme=dusk].contrast .crisis{background:#000;color:#fff}
 :root[data-theme=dusk].contrast .crisis a{color:#f0c8ff}
+
+
+/* Family artwork adapted from the Hub's promotional family illustration.
+   The copy remains HTML; this image is decorative and can be hidden with Comfort settings. */
+.hero{position:relative;min-height:355px;padding-bottom:72px}
+.hero-copy{position:relative;z-index:2;max-width:57%;padding-bottom:36px}
+.hero::after{content:"";position:absolute;right:0;bottom:25px;width:52%;height:270px;background:url("assets/hero-family.svg") no-repeat right bottom;background-size:contain;pointer-events:none;z-index:1}
+.hero .path-art{position:absolute;bottom:0;left:0;z-index:0}
+.hide-art .hero::after{display:none}
+.hide-art .hero{min-height:0;padding-bottom:0}
+.hide-art .hero-copy{max-width:none;padding-bottom:22px}
+@media(max-width:850px){
+  .hero{min-height:0;padding-bottom:215px}
+  .hero-copy{max-width:none;padding-bottom:14px}
+  .hero::after{width:100%;height:205px;right:0;bottom:22px}
+}
+@media(max-width:420px){.hero{padding-bottom:175px}.hero::after{height:168px;bottom:15px}}
