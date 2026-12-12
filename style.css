@@ -542,3 +542,39 @@ main#top > .trustbar{
     background-size:cover!important;
   }
 }
+
+
+/* Final hero touch-ups: seamless family edges + calmer desktop title. */
+@media(min-width:721px){
+  main#top > .hero.hero-redesign h1{
+    font-size:clamp(2.3rem,3.8vw,3.55rem);
+    line-height:1.15;
+    letter-spacing:-.022em;
+  }
+  main#top > .hero.hero-redesign .hero-copy{
+    max-width:940px;
+  }
+}
+main#top > .hero.hero-redesign .hero-family-photo{
+  /* Intersect gradual fades on all four edges; keep faces fully opaque. */
+  -webkit-mask-image:
+    linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.4) 11%,#000 28%,#000 87%,rgba(0,0,0,.88) 100%),
+    linear-gradient(to right,transparent 0%,rgba(0,0,0,.7) 7%,#000 13%,#000 87%,rgba(0,0,0,.7) 93%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.4) 11%,#000 28%,#000 87%,rgba(0,0,0,.88) 100%),
+    linear-gradient(to right,transparent 0%,rgba(0,0,0,.7) 7%,#000 13%,#000 87%,rgba(0,0,0,.7) 93%,transparent 100%);
+  mask-composite:intersect;
+}
+@media(max-width:720px){
+  main#top > .hero.hero-redesign .hero-family-photo{
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.6) 11%,#000 26%,#000 95%);
+    mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.6) 11%,#000 26%,#000 95%);
+  }
+}
+@media print{
+  main#top > .hero.hero-redesign .hero-family-photo{
+    -webkit-mask-image:none!important;
+    mask-image:none!important;
+  }
+}
