@@ -31,7 +31,7 @@ try:
             assert page.locator("#mira-history .mira-assistant").count()==1
             page.locator("#mira-input").fill("and in Ghana?")
             page.locator("#mira-form button[type=submit]").click()
-            assert page.evaluate("lastMiraTopic")==="Respite & services", "Follow-up lost its previous topic"
+            assert page.evaluate("lastMiraTopic")=="Respite & services", "Follow-up lost its previous topic"
             page.locator("#mira-input").fill("sudden confusion")
             page.locator("#mira-form button[type=submit]").click()
             expect(page.locator("#mira-reply")).to_contain_text("urgent")
