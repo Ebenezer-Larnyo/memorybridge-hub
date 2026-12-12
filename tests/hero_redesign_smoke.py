@@ -31,6 +31,13 @@ try:
             assert page.locator(".hero-redesign h1").inner_text()=="Dementia Resource Hub"
             assert page.locator(".hero-action").count()==3
             assert page.locator(".hero-illustration").is_visible()
+            assert page.locator(".hero-family-photo").count()==1, "Expected HD family illustration"
+            page.locator(".hero-family-photo").evaluate("(img)=>img.decode()")
+            assert page.locator(".hero-family-photo").evaluate("(img)=>img.naturalWidth")>=1000, "High-resolution image did not load"
+            scene=page.locator(".hero-redesign").evaluate("(e)=>getComputedStyle(e).backgroundImage")
+            assert "naviboa-integrated-landscape.svg" in scene, "Integrated landscape background not loaded"
+            assert page.locator(".hero-family-photo").is_visible(), "HD family image is hidden"
+
             bg=page.locator(".hero-illustration").evaluate("(e)=>getComputedStyle(e).backgroundImage")
             assert "data:image/webp;base64," in bg
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),f"horizontal overflow: {width}"
