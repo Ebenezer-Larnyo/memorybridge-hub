@@ -39,7 +39,7 @@ try:
             assert page.locator(".hero-family-photo").is_visible(), "HD family image is hidden"
 
             bg=page.locator(".hero-illustration").evaluate("(e)=>getComputedStyle(e).backgroundImage")
-            assert "data:image/webp;base64," in bg
+            assert bg == "none", "Legacy compressed family background must be removed"
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),f"horizontal overflow: {width}"
             if width==390:
                 gap=page.evaluate("()=>{const a=document.querySelector('.hero-illustration').getBoundingClientRect();const b=document.querySelector('.hero-copy').getBoundingClientRect();return a.top-b.bottom}")
