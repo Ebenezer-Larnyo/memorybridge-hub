@@ -38,7 +38,7 @@ jobs:
           python tests/map_smoke.py
           python tests/reviewer_smoke.py
       - uses: actions/configure-pages@v5
-      - run: mkdir public; cp index.html es.html style.css app.js nearby.css nearby.js maps-config.js favicon.svg review.html public/; cp -r data public/; rm -f public/data/reviews.json public/data/review-queue.json; test ! -e public/private-admin && test ! -e public/admin/review.html && test ! -e public/review.js && test ! -e public/review.css && test ! -e public/data/review-queue.json
+      - run: mkdir public; cp index.html es.html style.css app.js nearby.css nearby.js maps-config.js favicon.svg review.html public/; cp -r data public/; cp -r assets public/; rm -f public/data/reviews.json public/data/review-queue.json; test ! -e public/private-admin && test ! -e public/admin/review.html && test ! -e public/review.js && test ! -e public/review.css && test ! -e public/data/review-queue.json
       - run: test -s public/maps-config.js && grep -q 'maps-config.js' public/index.html && ! grep -q 'nearby-global.js' public/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
