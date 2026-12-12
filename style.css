@@ -67,18 +67,68 @@ footer a{color:#fff}
 :root[data-theme=dusk].contrast .crisis a{color:#f0c8ff}
 
 
-/* Family artwork adapted from the Hub's promotional family illustration.
-   The copy remains HTML; this image is decorative and can be hidden with Comfort settings. */
-.hero{position:relative;min-height:355px;padding-bottom:72px}
-.hero-copy{position:relative;z-index:2;max-width:57%;padding-bottom:36px}
-.hero::after{content:"";position:absolute;right:0;bottom:25px;width:52%;height:270px;background:url("data:image/webp;base64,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") no-repeat right bottom;background-size:contain;pointer-events:none;z-index:1}
-.hero .path-art{position:absolute;bottom:0;left:0;z-index:0}
-.hide-art .hero::after{display:none}
-.hide-art .hero{min-height:0;padding-bottom:0}
-.hide-art .hero-copy{max-width:none;padding-bottom:22px}
-@media(max-width:850px){
-  .hero{min-height:0;padding-bottom:215px}
-  .hero-copy{max-width:none;padding-bottom:14px}
-  .hero::after{width:100%;height:205px;right:0;bottom:22px}
+/* Flyer-inspired homepage hero: selected family illustration, calm lavender landscape,
+   accessible HTML text and a compact image-to-copy relationship across screen sizes. */
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  align-items:end;
+  gap:0;
+  min-height:305px;
+  position:relative;
+  overflow:hidden;
+  padding:0;
+  margin:22px 0 14px;
+  border:1px solid var(--border);
+  border-radius:28px;
+  background:linear-gradient(120deg,var(--soft) 0%,var(--hero-glow) 70%,#eee0f6 100%);
 }
-@media(max-width:420px){.hero{padding-bottom:175px}.hero::after{height:168px;bottom:15px}}
+.hero-copy{
+  position:relative;
+  z-index:2;
+  min-width:0;
+  max-width:none;
+  padding:clamp(24px,3.8vw,42px) clamp(22px,3.6vw,40px) 40px;
+  align-self:center;
+}
+.hero h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+.hero .lead{max-width:40rem}
+.hero-family{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:330px;
+  align-self:end;
+  position:relative;
+  z-index:2;
+  object-fit:contain;
+  object-position:right bottom;
+  margin:0;
+  border:0;
+}
+.hero .path-art{
+  position:absolute;
+  inset:auto 0 0;
+  display:block;
+  width:100%;
+  height:54px;
+  z-index:1;
+  pointer-events:none;
+  opacity:.8;
+}
+.hero::after{content:none!important}
+.hide-art .hero-family,.hide-art .hero .path-art{display:none}
+.hide-art .hero{min-height:0;display:block}
+.hide-art .hero-copy{max-width:none;padding:22px}
+@media(max-width:850px){
+  .hero{display:block;min-height:0;padding:0;border-radius:24px;margin-top:16px}
+  .hero-copy{padding:22px 22px 2px;max-width:none}
+  .hero .lead{margin-bottom:0}
+  .hero-family{width:100%;max-height:none;object-fit:contain;margin:3px 0 0}
+  .hero .path-art{height:32px}
+}
+@media(max-width:420px){
+  .hero-copy{padding:20px 20px 1px}
+  .hero-family{margin-top:1px}
+  .hero .path-art{height:24px}
+}
