@@ -25,7 +25,7 @@ try:
             expect(page.locator("#mira-history .mira-user")).to_have_count(1)
             page.locator("#mira-input").fill("respite care")
             page.locator("#mira-form button[type=submit]").click()
-            expect(page.locator("#mira-reply")).to_contain_text("For yourself")
+            expect(page.locator("#mira-reply")).to_contain_text("for you")
             expect(page.locator("#mira-links article")).not_to_have_count(0,timeout=15000)
             assert page.locator("#mira-history .mira-user").count()==2
             assert page.locator("#mira-history .mira-assistant").count()==1
