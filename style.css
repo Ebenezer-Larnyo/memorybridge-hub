@@ -578,3 +578,25 @@ main#top > .hero.hero-redesign .hero-family-photo{
     mask-image:none!important;
   }
 }
+
+
+/* Conversational Naviboa: accessible, session-only companion bubbles. */
+.mira-audience{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:14px 0 10px}
+.mira-audience label{font-weight:700}
+.mira-audience select{max-width:100%;min-width:210px;min-height:44px}
+.mira-conversation-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+.mira-conversation-heading button{min-height:42px;font-size:.86rem}
+.mira-history{display:flex;flex-direction:column;gap:10px;margin:10px 0 12px;max-height:420px;overflow-y:auto;overscroll-behavior:contain}
+.mira-bubble,.mira-current-reply{max-width:90%;padding:13px 16px;border:1px solid var(--border);border-radius:18px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.mira-bubble{margin:0}
+.mira-bubble strong{display:block;font-size:.8rem;margin-bottom:3px}
+.mira-user{align-self:flex-end;background:var(--soft);border-bottom-right-radius:4px}
+.mira-assistant{align-self:flex-start;background:var(--surface);border-bottom-left-radius:4px}
+.mira-current-reply{background:var(--surface);margin:10px 0 16px;border-bottom-left-radius:4px}
+@media(max-width:720px){
+ .mira-audience{display:block}
+ .mira-audience select{display:block;width:100%;margin-top:8px}
+ .mira-bubble,.mira-current-reply{max-width:100%;box-sizing:border-box}
+ .mira-history{max-height:340px}
+}
+@media print{.mira-history{max-height:none;overflow:visible}.mira-bubble,.mira-current-reply{break-inside:avoid}}
