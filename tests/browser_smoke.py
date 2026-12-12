@@ -9,7 +9,7 @@ with sync_playwright() as p:
  page.on('pageerror',lambda error:errors.append(str(error)))
  page.goto(base)
  expect(page).to_have_title('Naviboa Hub | Dementia Resource & Support Hub')
- expect(page.locator('h1')).to_contain_text('What do you need help with today?')
+ expect(page.locator('h1')).to_contain_text('Dementia Resource Hub')
  expect(page.locator('#mira h2')).to_have_text('Meet Naviboa AI')
  expect(page.locator('footer')).to_contain_text('Naviboa Hub')
  expect(page.locator('.trustbar')).to_contain_text('Daily resource discovery')
