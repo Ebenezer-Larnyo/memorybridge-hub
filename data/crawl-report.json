@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "sources": [
     {
       "url": "https://www.who.int/news-room/fact-sheets/detail/dementia",
@@ -71,7 +71,7 @@
     },
     {
       "url": "https://www.dementia.org.au/",
-      "result": "Checked"
+      "result": "ReadTimeout"
     },
     {
       "url": "https://www.cdc.gov/alzheimers-dementia/",
