@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "directory_updated": "2026-12-21",
+  "directory_updated": "2026-12-22",
   "stats": {
     "total": 286,
     "human_reviewed_current": 0,
@@ -19,7 +19,7 @@
   "auto_screen_failures": {
     "clinically_or_legally_sensitive_topic": 129,
     "description_incomplete": 75,
-    "link_not_recently_checked": 259,
+    "link_not_recently_checked": 260,
     "publisher_not_allowlisted": 37,
     "sensitive_title_or_url": 59,
     "language_not_tagged": 146,
